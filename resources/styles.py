@@ -83,9 +83,21 @@ def apply_global_styles():
             pointer-events: none;
         }
     </style>
-    <div class="app-label">
-        v0.7.2<br>© 2026 Serge Zaugg
-    </div>
+    """, unsafe_allow_html=True)
+
+    # main title in top bar 
+    st.markdown("""
+    <style>
+    .app-title {
+        position: fixed;
+        top: +13px;  /* decrease to move up */
+        font-size: 27px;
+        font-weight: 600;
+        color: #ffffff;
+        z-index: 999999;
+        pointer-events: none;
+    }
+    </style>
     """, unsafe_allow_html=True)
 
   
