@@ -15,28 +15,92 @@ def select_distr_param():
     with st.expander("Define scenarios", expanded=True):
         CA, CB, CC = st.columns([0.70, 0.30, 0.10])
         with CA:
-            # 
-            c0, c1, c2, c3, c4, c5, c6, = st.columns([1,2,2,2,2,2,2]) 
-            c0.caption("")
-            c0.caption("")
-            c0.caption("Class A")
-            n1 = c1.number_input(label = "N",  min_value=10, max_value=10000,               value=ss['distr']['n1'],      step=100, key = "k001")
-            mu1x = c2.number_input(label = "Mean X", min_value=-10.0, max_value=10.0,       value=ss['distr']['mu1'][0],  step=1.0, key = "k002")
-            mu1y = c3.number_input(label = "Mean Y", min_value=-10.0, max_value=10.0,       value=ss['distr']['mu1'][1],  step=1.0, key = "k003")
-            std1x = c4.number_input(label = "Stdev X", min_value=0.01, max_value=10.0,      value=ss['distr']['std1'][0], step=0.1, key = "k004")
-            std1y = c5.number_input(label = "Stdev Y", min_value=0.01, max_value=10.0,      value=ss['distr']['std1'][1], step=0.1, key = "k005")
-            corr1 = c6.number_input(label = "Correlation", min_value=-1.0, max_value=+1.0,  value=ss['distr']['corr1'],   step=0.05, key = "k006")
-            # 
-            c0, c1, c2, c3, c4, c5, c6, = st.columns([1,2,2,2,2,2,2]) 
-            c0.caption("")
-            c0.caption("")
-            c0.caption("Class B")
-            n2 = c1.number_input(label = "N",  min_value=10, max_value=10000,               value=ss['distr']['n2'],      step=100, key = "k007")
-            mu2x = c2.number_input(label = "Mean X", min_value=-10.0, max_value=10.0,       value=ss['distr']['mu2'][0],  step=1.0, key = "k008")
-            mu2y = c3.number_input(label = "Mean Y", min_value=-10.0, max_value=10.0,       value=ss['distr']['mu2'][1],  step=1.0, key = "k009")
-            std2x = c4.number_input(label = "Stdev X", min_value=0.01, max_value=10.0,      value=ss['distr']['std2'][0], step=0.1, key = "k010")
-            std2y = c5.number_input(label = "Stdev Y", min_value=0.01, max_value=10.0,      value=ss['distr']['std2'][1], step=0.1, key = "k011")
-            corr2 = c6.number_input(label = "Correlation", min_value=-1.0, max_value=+1.0,  value=ss['distr']['corr2'],   step=0.05, key = "k012")
+            # # 
+            # c0, c1, c2, c3, c4, c5, c6, = st.columns([1,2,2,2,2,2,2]) 
+            # c0.caption("")
+            # c0.caption("")
+            # c0.caption("Class A")
+            # n1 = c1.number_input(label = "N",  min_value=10, max_value=10000,               value=ss['distr']['n1'],      step=100, key = "k001")
+            # mu1x = c2.number_input(label = "Mean X", min_value=-10.0, max_value=10.0,       value=ss['distr']['mu1'][0],  step=1.0, key = "k002")
+            # mu1y = c3.number_input(label = "Mean Y", min_value=-10.0, max_value=10.0,       value=ss['distr']['mu1'][1],  step=1.0, key = "k003")
+            # std1x = c4.number_input(label = "Stdev X", min_value=0.01, max_value=10.0,      value=ss['distr']['std1'][0], step=0.1, key = "k004")
+            # std1y = c5.number_input(label = "Stdev Y", min_value=0.01, max_value=10.0,      value=ss['distr']['std1'][1], step=0.1, key = "k005")
+            # corr1 = c6.number_input(label = "Correlation", min_value=-1.0, max_value=+1.0,  value=ss['distr']['corr1'],   step=0.05, key = "k006")
+            # # 
+            # c0, c1, c2, c3, c4, c5, c6, = st.columns([1,2,2,2,2,2,2]) 
+            # c0.caption("")
+            # c0.caption("")
+            # c0.caption("Class B")
+            # n2 = c1.number_input(label = "N",  min_value=10, max_value=10000,               value=ss['distr']['n2'],      step=100, key = "k007")
+            # mu2x = c2.number_input(label = "Mean X", min_value=-10.0, max_value=10.0,       value=ss['distr']['mu2'][0],  step=1.0, key = "k008")
+            # mu2y = c3.number_input(label = "Mean Y", min_value=-10.0, max_value=10.0,       value=ss['distr']['mu2'][1],  step=1.0, key = "k009")
+            # std2x = c4.number_input(label = "Stdev X", min_value=0.01, max_value=10.0,      value=ss['distr']['std2'][0], step=0.1, key = "k010")
+            # std2y = c5.number_input(label = "Stdev Y", min_value=0.01, max_value=10.0,      value=ss['distr']['std2'][1], step=0.1, key = "k011")
+            # corr2 = c6.number_input(label = "Correlation", min_value=-1.0, max_value=+1.0,  value=ss['distr']['corr2'],   step=0.05, key = "k012")
+
+                
+            with st.container(key="compact_sliders"):
+
+                col_a, col_b = st.columns(2, gap="large")
+
+                with col_a:
+                    st.markdown("**Class A**")
+
+                    c0, c1 = st.columns([1, 5])
+                    c0.caption("N")
+                    n1 = c1.slider("N", 10, 2000, ss['distr']['n1'], step=100, key="k001", label_visibility="collapsed")
+
+                    c0, c1 = st.columns([1, 5])
+                    c0.caption("Mean X")
+                    mu1x = c1.slider("Mean X", -10.0, 10.0, ss['distr']['mu1'][0], step=1.0, key="k002", label_visibility="collapsed")
+
+                    c0, c1 = st.columns([1, 5])
+                    c0.caption("Mean Y")
+                    mu1y = c1.slider("Mean Y", -10.0, 10.0, ss['distr']['mu1'][1], step=1.0, key="k003", label_visibility="collapsed")
+
+                    c0, c1 = st.columns([1, 5])
+                    c0.caption("Stdev X")
+                    std1x = c1.slider("Stdev X", 0.01, 10.0, ss['distr']['std1'][0], step=0.1, key="k004", label_visibility="collapsed")
+
+                    c0, c1 = st.columns([1, 5])
+                    c0.caption("Stdev Y")
+                    std1y = c1.slider("Stdev Y", 0.01, 10.0, ss['distr']['std1'][1], step=0.1, key="k005", label_visibility="collapsed")
+
+                    c0, c1 = st.columns([1, 5])
+                    c0.caption("Corr.")
+                    corr1 = c1.slider("Correlation", -1.0, 1.0, ss['distr']['corr1'], step=0.05, key="k006", label_visibility="collapsed")
+
+
+                with col_b:
+                    st.markdown("**Class B**")
+
+                    c0, c1 = st.columns([1, 5])
+                    c0.caption("N")
+                    n2 = c1.slider("N", 10, 2000, ss['distr']['n2'], step=100, key="k007", label_visibility="collapsed")
+
+                    c0, c1 = st.columns([1, 5])
+                    c0.caption("Mean X")
+                    mu2x = c1.slider("Mean X", -10.0, 10.0, ss['distr']['mu2'][0], step=1.0, key="k008", label_visibility="collapsed")
+
+                    c0, c1 = st.columns([1, 5])
+                    c0.caption("Mean Y")
+                    mu2y = c1.slider("Mean Y", -10.0, 10.0, ss['distr']['mu2'][1], step=1.0, key="k009", label_visibility="collapsed")
+
+                    c0, c1 = st.columns([1, 5])
+                    c0.caption("Stdev X")
+                    std2x = c1.slider("Stdev X", 0.01, 10.0, ss['distr']['std2'][0], step=0.1, key="k010", label_visibility="collapsed")
+
+                    c0, c1 = st.columns([1, 5])
+                    c0.caption("Stdev Y")
+                    std2y = c1.slider("Stdev Y", 0.01, 10.0, ss['distr']['std2'][1], step=0.1, key="k011", label_visibility="collapsed")
+
+                    c0, c1 = st.columns([1, 5])
+                    c0.caption("Corr.")
+                    corr2 = c1.slider("Correlation", -1.0, 1.0, ss['distr']['corr2'], step=0.05, key="k012", label_visibility="collapsed")
+                            
+                        
+            
+            
             # ...
             sce_temp = {
                     'n1' : n1, 'mu1' : [mu1x, mu1y] , 'std1' : [std1x, std1y], 'corr1' : corr1,
@@ -75,7 +139,7 @@ def select_distr_param():
 # @st.fragment
 def select_stored_scenario():
     with st.expander("Run simulations", expanded=True):
-        CA, CB, CC = st.columns([0.70, 0.30, 0.15])
+        CA, CB, CC = st.columns([0.70, 0.30, 0.10])
         with CA:
             coa, cob = st.columns([0.20, 0.65])
             _ = coa.selectbox('Select a scenario', index=ss['num_index_sce'], options = ss['stored_distr_parameters'].keys(), key = "wid02", on_change = update_ss, args=["wid02", "par02"])  
@@ -117,7 +181,9 @@ def select_stored_scenario():
         with CB:
             if not ss["upar"]["par02"] == 'initial': 
                 fig00 = plot_scenarios(scenarios_di = ss['stored_distr_parameters'][ss["upar"]["par02"]], width = 350, height = 270, 
-                                       margin_r=60, margin_t=30, tit_str = ss["upar"]["par02"], colors = [ss["upar"]["col_a"], ss["upar"]["col_b"]])
+                                       margin_r=60, margin_t=30, 
+                                    #    tit_str = ss["upar"]["par02"], 
+                                       colors = [ss["upar"]["col_a"], ss["upar"]["col_b"]])
                 st.plotly_chart(fig00, width='content', key='fig00')
 
 

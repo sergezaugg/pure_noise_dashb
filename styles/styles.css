@@ -73,3 +73,17 @@ div[data-testid="stElementContainer"]:has(
     pointer-events: none;
     margin-left: 4rem;
 }
+
+
+
+
+.st-key-compact_sliders [data-testid="stSlider"] {
+    margin-top: -13px !important;
+    margin-bottom: -13px !important;
+}
+
+/* Reduce label / widget spacing */
+div[data-testid="stSlider"] label {
+    display: none;
+}
+
