@@ -5,28 +5,22 @@
 #--------------------
 
 import streamlit as st
+from pathlib import Path
 from streamlit import session_state as ss
 import numpy as np
-from resources.styles import apply_global_styles
 
 st.set_page_config(layout="wide", initial_sidebar_state="expanded", page_title="pure-noise-features", page_icon='pics/z_logo_violet.png')
-apply_global_styles() # apply custom CSS styles 
 
-# add main title in top bar via CSS 
+# load styles 
+css = Path("styles/styles.css").read_text(encoding="utf-8")
+st.html(f"<style>{css}</style>")
+
+# main title, (c), logo   
 st.markdown("""
-<style>
-    .app-title {
-        position: fixed;
-        top: +13px;  /* decrease to move up */
-        font-size: 27px;
-        font-weight: 600;
-        color: #a064ff;
-        z-index: 999999;
-        pointer-events: none;
-    }
-</style>
 <div class="app-title">Impact of pure-noise-features on predictive performance of ML models</div>
+<div class="app-label">v0.8.1<br>© 2026 Serge Zaugg</div>
 """, unsafe_allow_html=True)
+st.logo(image='pics/z_logo_violet.png', size="large", link="https://github.com/sergezaugg")
 
 # (1) ---------------------
 # set initial session state
@@ -101,10 +95,3 @@ with st.sidebar:
     st.title(""); st.title(""); st.title(""); 
     st.title(""); st.title("")
 
-    # logos an links
-    st.header("");st.header("");st.header("")
-    st.header("");st.header("");st.header("")
-    c1,c2=st.columns([80,200])
-    c1.text("")
-
-    st.logo(image='pics/z_logo_violet.png', size="large", link="https://github.com/sergezaugg")

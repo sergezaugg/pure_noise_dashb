@@ -108,6 +108,11 @@ def plot_scenarios(scenarios_di, colors, width = 450, height = 450, tit_str = ""
         title = tit_str,
         template="plotly_dark",
         color_discrete_sequence = colors,
+         labels={
+        'f01': 'X',
+        'f02': 'Y',
+        'class': ''
+    }
         )         
     _ = fig1.update_xaxes(showline = True, linecolor = 'white', linewidth = 2, row = 1, col = 1, mirror = True)
     _ = fig1.update_yaxes(showline = True, linecolor = 'white', linewidth = 2, row = 1, col = 1, mirror = True)
