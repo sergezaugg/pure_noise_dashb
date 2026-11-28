@@ -1,21 +1,15 @@
-
 /*--------------------
  Author : Serge Zaugg
  Description : Overall page styles (affects all pages)
 --------------------*/
 
-
 /* Main page container */
 .block-container {
     max-width: 1500px;
     min-width: 1400px;
-    padding-left: 2rem;
-    padding-right: 2rem;
-    margin-left: auto;
+    margin-left: 1rem;
     margin-right: auto;
-    box-sizing: border-box;
 }
-
 
 /* Reduce spacing around st.divider() */
 div[data-testid="stElementContainer"]:has(
@@ -25,7 +19,6 @@ div[data-testid="stElementContainer"]:has(
     margin-bottom: -1.0rem !important;
 }
 
-
 /* Space between main region and navigation bar */
 [data-testid="stMainBlockContainer"] {
     padding-top: 0rem !important;
@@ -33,15 +26,20 @@ div[data-testid="stElementContainer"]:has(
     padding-left: 1.5rem;
 }
 
-
 /* Header height */
 [data-testid="stHeader"] {
-    height: 5rem;
-    min-height: 5rem;
+    height: 4rem;
+    min-height: 4rem;
+    background-color: #3c0b37;
+    border: none;
+
 }
 
-
 /* Sidebar navigation links */
+.stSidebar {
+    border: none !important;
+}
+
 .stSidebar a {
     width: 150px !important;
     min-width: 135px !important;
@@ -51,7 +49,6 @@ div[data-testid="stElementContainer"]:has(
     text-align: left !important;
     white-space: nowrap !important;
 }
-
 
 /* Copyright notice and version at bottom-left */
 .app-label {
@@ -65,7 +62,6 @@ div[data-testid="stElementContainer"]:has(
     pointer-events: none;
 }
 
-
 /* Main title in top bar */
 .app-title {
     position: fixed;
@@ -75,4 +71,5 @@ div[data-testid="stElementContainer"]:has(
     color: #ffffff;
     z-index: 999999;
     pointer-events: none;
+    margin-left: 4rem;
 }

@@ -12,7 +12,7 @@ with st.sidebar:
     st.markdown(''':primary[QUICK GUIDE]''')
     st.text("(1) Define distributional scenarios")
     st.text("(2) Run simulations")
-    st.text("(3) Check the plotted results")
+    st.text("(3) Check plotted results")
    
 select_distr_param()
 
