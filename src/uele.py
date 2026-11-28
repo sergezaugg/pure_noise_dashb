@@ -48,7 +48,7 @@ def select_distr_param():
 
                     c0, c1 = st.columns([1, 5])
                     c0.caption("N")
-                    n1 = c1.slider("N", 10, 2000, ss['distr']['n1'], step=100, key="k001", label_visibility="collapsed")
+                    n1 = c1.slider("N", 10, 1000, ss['distr']['n1'], step=100, key="k001", label_visibility="collapsed")
 
                     c0, c1 = st.columns([1, 5])
                     c0.caption("Mean X")
@@ -60,11 +60,11 @@ def select_distr_param():
 
                     c0, c1 = st.columns([1, 5])
                     c0.caption("Stdev X")
-                    std1x = c1.slider("Stdev X", 0.01, 10.0, ss['distr']['std1'][0], step=0.1, key="k004", label_visibility="collapsed")
+                    std1x = c1.slider("Stdev X", 0.50, 10.0, ss['distr']['std1'][0], step=0.50, key="k004", label_visibility="collapsed")
 
                     c0, c1 = st.columns([1, 5])
                     c0.caption("Stdev Y")
-                    std1y = c1.slider("Stdev Y", 0.01, 10.0, ss['distr']['std1'][1], step=0.1, key="k005", label_visibility="collapsed")
+                    std1y = c1.slider("Stdev Y", 0.50, 10.0, ss['distr']['std1'][1], step=0.50, key="k005", label_visibility="collapsed")
 
                     c0, c1 = st.columns([1, 5])
                     c0.caption("Corr.")
@@ -76,7 +76,7 @@ def select_distr_param():
 
                     c0, c1 = st.columns([1, 5])
                     c0.caption("N")
-                    n2 = c1.slider("N", 10, 2000, ss['distr']['n2'], step=100, key="k007", label_visibility="collapsed")
+                    n2 = c1.slider("N", 10, 1000, ss['distr']['n2'], step=100, key="k007", label_visibility="collapsed")
 
                     c0, c1 = st.columns([1, 5])
                     c0.caption("Mean X")
@@ -88,11 +88,11 @@ def select_distr_param():
 
                     c0, c1 = st.columns([1, 5])
                     c0.caption("Stdev X")
-                    std2x = c1.slider("Stdev X", 0.01, 10.0, ss['distr']['std2'][0], step=0.1, key="k010", label_visibility="collapsed")
+                    std2x = c1.slider("Stdev X", 0.50, 10.0, ss['distr']['std2'][0], step=0.50, key="k010", label_visibility="collapsed")
 
                     c0, c1 = st.columns([1, 5])
                     c0.caption("Stdev Y")
-                    std2y = c1.slider("Stdev Y", 0.01, 10.0, ss['distr']['std2'][1], step=0.1, key="k011", label_visibility="collapsed")
+                    std2y = c1.slider("Stdev Y", 0.50, 10.0, ss['distr']['std2'][1], step=0.50, key="k011", label_visibility="collapsed")
 
                     c0, c1 = st.columns([1, 5])
                     c0.caption("Corr.")

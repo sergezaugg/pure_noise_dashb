@@ -68,7 +68,7 @@ div[data-testid="stElementContainer"]:has(
     top: 13px;
     font-size: 27px;
     font-weight: 600;
-    color: #ffffff;
+    color: #eee4e4;
     z-index: 999999;
     pointer-events: none;
     margin-left: 4rem;

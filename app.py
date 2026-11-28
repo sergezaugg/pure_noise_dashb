@@ -18,7 +18,7 @@ st.html(f"<style>{css}</style>")
 # main title, (c), logo   
 st.markdown("""
 <div class="app-title">Impact of pure-noise-features on predictive performance of ML models</div>
-<div class="app-label">v0.8.1<br>© 2026 Serge Zaugg</div>
+<div class="app-label">v0.9.0<br>© 2026 Serge Zaugg</div>
 """, unsafe_allow_html=True)
 st.logo(image='pics/z_logo_violet.png', size="large", link="https://github.com/sergezaugg")
 
@@ -27,8 +27,8 @@ st.logo(image='pics/z_logo_violet.png', size="large", link="https://github.com/s
 
 # set initial scenario parameters 
 init_distr =  {
-    'n1' : 500, 'mu1' : [0.0, 0.0] , 'std1' : [1.0, 1.0], 'corr1' : 0.9,
-    'n2' : 500, 'mu2' : [0.0, 0.0] , 'std2' : [1.0, 1.0], 'corr2' : -0.9,
+    'n1' : 500, 'mu1' : [0.0, 0.0] , 'std1' : [1.0, 1.0], 'corr1' : 0.7,
+    'n2' : 500, 'mu2' : [0.0, 0.0] , 'std2' : [1.0, 1.0], 'corr2' : -0.7,
     }
 if 'distr' not in ss:
     ss['distr'] = init_distr
@@ -49,7 +49,7 @@ if 'upar' not in ss:
         "par11" : 500, 
         "col_a" : '#FF00FF',
         "col_b" : '#0077ff',
-        "col_seq" : ['#ff0000', '#ffff66', '#33ff00', '#00ffff', '#ffbb00', '#ff00ff', '#0077ff',],
+        "col_seq" : ['#ff0000', "#0707f9", "#6bf807", '#00ffff', '#ffbb00', '#ff00ff', "#868789",],
         "test_size_prop" : 0.5,
         }
 
