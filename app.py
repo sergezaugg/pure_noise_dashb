@@ -27,8 +27,8 @@ st.logo(image='pics/z_logo_violet.png', size="large", link="https://github.com/s
 
 # set initial scenario parameters 
 init_distr =  {
-    'n1' : 2000, 'mu1' : [0.0, 0.0] , 'std1' : [1.0, 1.0], 'corr1' : 0.9,
-    'n2' : 2000, 'mu2' : [0.0, 0.0] , 'std2' : [1.0, 1.0], 'corr2' : -0.9,
+    'n1' : 500, 'mu1' : [0.0, 0.0] , 'std1' : [1.0, 1.0], 'corr1' : 0.9,
+    'n2' : 500, 'mu2' : [0.0, 0.0] , 'std2' : [1.0, 1.0], 'corr2' : -0.9,
     }
 if 'distr' not in ss:
     ss['distr'] = init_distr
@@ -87,11 +87,5 @@ pg = st.navigation(pages)
 
 pg.run()
 
-with st.sidebar:
-    st.markdown(''':primary[QUICK GUIDE]''')
-    st.text("(1) Define distributional scenarios")
-    st.text("(2) Run simulations")
-    st.text("(3) Check the plotted results")
-    st.title(""); st.title(""); st.title(""); 
-    st.title(""); st.title("")
+
 

@@ -8,6 +8,12 @@ from streamlit import session_state as ss
 from uele import select_distr_param, select_stored_scenario, prepare_results, make_plot, display_stored_distributions
 from utils import update_ss
 
+with st.sidebar:
+    st.markdown(''':primary[QUICK GUIDE]''')
+    st.text("(1) Define distributional scenarios")
+    st.text("(2) Run simulations")
+    st.text("(3) Check the plotted results")
+   
 select_distr_param()
 
 select_stored_scenario()
