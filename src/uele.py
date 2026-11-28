@@ -8,7 +8,7 @@ import plotly.express as px
 from streamlit import session_state as ss
 import numpy as np
 import pandas as pd
-from utils import update_ss, plot_scenarios, evaluate_scenarios_rfo
+from src.utils import update_ss, plot_scenarios, evaluate_scenarios_rfo
 
 # @st.fragment
 def select_distr_param():

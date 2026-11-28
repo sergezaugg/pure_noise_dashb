@@ -5,8 +5,8 @@
 
 import streamlit as st
 from streamlit import session_state as ss
-from uele import select_distr_param, select_stored_scenario, prepare_results, make_plot, display_stored_distributions
-from utils import update_ss
+from src.uele import select_distr_param, select_stored_scenario, prepare_results, make_plot, display_stored_distributions
+from src.utils import update_ss
 
 with st.sidebar:
     st.markdown(''':primary[QUICK GUIDE]''')

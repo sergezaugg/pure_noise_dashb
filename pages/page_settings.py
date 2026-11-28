@@ -5,7 +5,7 @@
 
 import streamlit as st
 from streamlit import session_state as ss
-from utils import update_ss
+from src.utils import update_ss
 
 st.text("Scatter color")
 cols_a = st.columns(18)
