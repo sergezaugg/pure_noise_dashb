@@ -46,10 +46,7 @@ def select_distr_param():
         with CC:
             # define a name 
             with st.form("f02", border=False, clear_on_submit=True, enter_to_submit=False):
-                # c1, c2, c3 = st.columns(3)  
-                # with c1:
-                    distr_name = st.text_input(key = "k013", label = "Give a name:", value = "") 
-                # with c2: 
+                    distr_name = "Scenario-"
                     st.text("") 
                     st.text("")   
                     submitted_1 = st.form_submit_button("Store scenario", type="secondary", width='content')  
@@ -58,7 +55,7 @@ def select_distr_param():
                     else:    
                         if submitted_1:
                             # add a counter in from of sce name 
-                            distr_name = str(ss['sce_counter']).zfill(3) + '_' + distr_name
+                            distr_name = distr_name + str(ss['sce_counter']).zfill(3) 
                             ss['sce_counter'] += 1
                             # store scenario parameters 
                             ss['stored_distr_parameters'][distr_name] = sce_temp
