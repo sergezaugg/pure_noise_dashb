@@ -8,8 +8,8 @@
 `-t` stands for tag  
 `-f` location of Dockerfile  
 ```
-docker build --no-cache -t ml-perf-met:v0.0.0 -f docker/v2/Dockerfile .
-docker build            -t ml-perf-met:v0.0.0 -f docker/v2/Dockerfile .
+docker build --no-cache -t pure-noise:v0.0.0 -f docker/v2/Dockerfile .
+docker build            -t pure-noise:v0.0.0 -f docker/v2/Dockerfile .
 ```
 
 ## 2. Usage 
@@ -21,11 +21,11 @@ docker build            -t ml-perf-met:v0.0.0 -f docker/v2/Dockerfile .
 
 ```
 # create container 1 and start (two-liner)
-docker create -p  3838:3838 --name perfmet-cont ml-perf-met:v0.0.0
-docker start perfmet-cont
+docker create -p  3838:3838 --name purenoise-cont pure-noise:v0.0.0
+docker start purenoise-cont
 
 # create container 2 and start (one-liner)
-docker run -d -p 50111:3838 --name perfmet-cont ml-perf-met:v0.0.0
+docker run -d -p 50111:3838 --name purenoise-cont pure-noise:v0.0.0
 ```
 
 ### 2.2 Local check/usage in browser 
@@ -34,7 +34,7 @@ http://localhost:50111
 
 ### 2.3 Stop container
 ```
-docker stop perfmet-cont
+docker stop purenoise-cont
 ```
 
 ### 2.4 Get info
@@ -49,11 +49,11 @@ docker ps -a
 ### 3.1 Remove container
 `-f`  force
 ```
-docker rm -f perfmet-cont
+docker rm -f purenoise-cont
 ```
 
 ### 3.2 Erase image
 ```
-docker rmi ml-perf-met:v0.0.0
+docker rmi pure-noise:v0.0.0
 ```
 
