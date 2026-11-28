@@ -5,12 +5,18 @@
 #--------------------
 
 import streamlit as st
+from pathlib import Path
 from streamlit import session_state as ss
 import numpy as np
-from resources.styles import apply_global_styles
+# from resources.styles import apply_global_styles
 
 st.set_page_config(layout="wide", initial_sidebar_state="expanded", page_title="pure-noise-features", page_icon='pics/z_logo_violet.png')
-apply_global_styles() # apply custom CSS styles 
+# apply_global_styles() # apply custom CSS styles 
+
+# load styles 
+
+css = Path("styles/styles.css").read_text(encoding="utf-8")
+st.html(f"<style>{css}</style>")
 
 # main title, (c), logo   
 st.markdown("""
