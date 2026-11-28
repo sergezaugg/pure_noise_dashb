@@ -20,7 +20,7 @@ st.markdown("""
         top: +13px;  /* decrease to move up */
         font-size: 27px;
         font-weight: 600;
-        color: #a064ff;
+        color: #ffffff;
         z-index: 999999;
         pointer-events: none;
     }

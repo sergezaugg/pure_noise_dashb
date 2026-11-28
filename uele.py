@@ -42,7 +42,7 @@ def select_distr_param():
         with CB:
             fig01 = plot_scenarios(scenarios_di = sce_temp, width = 350, height = 270, margin_r=60, margin_t=30, tit_str = "Preview",
                                    colors = [ss["upar"]["col_a"], ss["upar"]["col_b"]])
-            st.plotly_chart(fig01, use_container_width=False, key='fig01')
+            st.plotly_chart(fig01, width='content', key='fig01')
         with CC:
             # define a name 
             with st.form("f02", border=False, clear_on_submit=True, enter_to_submit=False):
@@ -52,7 +52,7 @@ def select_distr_param():
                 # with c2: 
                     st.text("") 
                     st.text("")   
-                    submitted_1 = st.form_submit_button("Store scenario", type="secondary", use_container_width = False)  
+                    submitted_1 = st.form_submit_button("Store scenario", type="secondary", width='content')  
                     if len(distr_name) < 3:
                         st.text("Name must contain at least 3 charters")  
                     else:    
@@ -98,7 +98,7 @@ def select_stored_scenario():
                     with st.form("f03", border=False, clear_on_submit=True, enter_to_submit=False):
                         # coa, cob = st.columns([0.20, 0.50])
                         # message01 = "New dataset sampled from scenario at each run to create Monte-Carlo replicates of same scenario"
-                        submitted3 = st.form_submit_button("Start simulation", type="secondary", use_container_width = False) 
+                        submitted3 = st.form_submit_button("Start simulation", type="secondary", width='content') 
                         if submitted3:
                             resu01 = evaluate_scenarios_rfo(sce = ss['stored_distr_parameters'][ss["upar"]["par02"]],   
                                 test_prop = ss["upar"] ["test_size_prop"],
@@ -117,7 +117,7 @@ def select_stored_scenario():
             if not ss["upar"]["par02"] == 'initial': 
                 fig00 = plot_scenarios(scenarios_di = ss['stored_distr_parameters'][ss["upar"]["par02"]], width = 350, height = 270, 
                                        margin_r=60, margin_t=30, tit_str = ss["upar"]["par02"], colors = [ss["upar"]["col_a"], ss["upar"]["col_b"]])
-                st.plotly_chart(fig00, use_container_width=False, key='fig00')
+                st.plotly_chart(fig00, width='content', key='fig00')
 
 
 @st.cache_data
@@ -159,7 +159,7 @@ def make_plot(df, width, height, plotcol_seq02):
     _ = fig03.update_xaxes(showline = True, linecolor = 'white', linewidth = 1, mirror = True)
     _ = fig03.update_yaxes(showline = True, linecolor = 'white', linewidth = 1, mirror = True)
     _ = fig03.update_layout(margin=dict(l=60, r=30, t=50, b=50))
-    st.plotly_chart(fig03, use_container_width=True, key='fig03')
+    st.plotly_chart(fig03, width='stretch', key='fig03')
 
 
 @st.cache_data
@@ -175,7 +175,7 @@ def display_stored_distributions(dict_of_distr_params, num_cols = 3):
             col = 1
             for ii, k in enumerate (dict_of_distr_params.keys()) :   
                 fig_temp = plot_scenarios(scenarios_di = dict_of_distr_params[k], width = 350, height = 300, tit_str = k, colors = [ss["upar"]["col_a"], ss["upar"]["col_b"]]) 
-                grid[col-1].plotly_chart(fig_temp, use_container_width=False)
+                grid[col-1].plotly_chart(fig_temp, width='content')
                 col += 1
                 col = 0 if col % num_cols == 0 else col
 
