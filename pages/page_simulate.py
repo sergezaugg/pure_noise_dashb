@@ -5,9 +5,15 @@
 
 import streamlit as st
 from streamlit import session_state as ss
-from uele import select_distr_param, select_stored_scenario, prepare_results, make_plot, display_stored_distributions
-from utils import update_ss
+from src.uele import select_distr_param, select_stored_scenario, prepare_results, make_plot, display_stored_distributions
+from src.utils import update_ss
 
+with st.sidebar:
+    st.markdown(''':primary[QUICK GUIDE]''')
+    st.text("(1) Define distributional scenarios")
+    st.text("(2) Run simulations")
+    st.text("(3) Check plotted results")
+   
 select_distr_param()
 
 select_stored_scenario()
@@ -23,18 +29,4 @@ if len(ss['resu']) > 0:
             _ = st.slider("Width",  min_value=100, max_value=1500, value=ss["upar"]["par10"], step=100, key="wid10", on_change=update_ss, args=["wid10", "par10"])
             _ = st.slider("Height", min_value=100, max_value=1500, value=ss["upar"]["par11"], step=100, key="wid11", on_change=update_ss, args=["wid11", "par11"])
 
-
-    
-
-   
-
-
-       
-      
-               
-       
-
-
-
-
-
+  

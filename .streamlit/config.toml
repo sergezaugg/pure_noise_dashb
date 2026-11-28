@@ -1,9 +1,9 @@
 [theme]
 base="dark"
-primaryColor="#ffffff"
+primaryColor="#eee4e4"
 backgroundColor="#000000"
-secondaryBackgroundColor="#390634"
-textColor="#ffffff"
+secondaryBackgroundColor="#3c0b37"
+textColor="#eee4e4"
 font="sans serif"
 linkColor="#ffffff"
 codeBackgroundColor="#000000"

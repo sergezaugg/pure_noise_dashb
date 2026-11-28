@@ -96,7 +96,6 @@ def evaluate_scenarios_rfo(sce, nb_noisy_features, ntrees, rfo_max_features, tes
 def plot_scenarios(scenarios_di, colors, width = 450, height = 450, tit_str = "", margin_r=150, margin_t=40):
     """
     """
-    # tit_str = 'Class A: N=' + str(scenarios_di['n1']) + '   Class B: N=' + str(scenarios_di['n2'])
     df = make_dataset(params = scenarios_di, n_noisy_features = 0) 
     fig1 = px.scatter(
         data_frame = df,
@@ -120,6 +119,7 @@ def plot_scenarios(scenarios_di, colors, width = 450, height = 450, tit_str = ""
     _ = fig1.update_layout(paper_bgcolor="#000000")
     _ = fig1.update_layout(margin=dict(r=margin_r, t=margin_t ))
     _ = fig1.update_layout(legend=dict(yanchor="top", y=0.9, xanchor="left", x=1.1)) 
+    _ = fig1.update_layout(margin=dict(l=5, r=5, t=30, b=5))
     # fig1.show()
     return(fig1)    
 

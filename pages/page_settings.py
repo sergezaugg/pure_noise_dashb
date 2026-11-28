@@ -5,13 +5,14 @@
 
 import streamlit as st
 from streamlit import session_state as ss
-from utils import update_ss
+from src.utils import update_ss
 
 st.text("Scatter color")
 cols_a = st.columns(18)
 ss["upar"]["col_a"] = cols_a[0].color_picker("Class A", ss["upar"]["col_a"])   
 ss["upar"]["col_b"] = cols_a[1].color_picker("Class B", ss["upar"]["col_b"])  
 
+st.text("  ")  
 st.text("  ")  
 st.text("Line color (Scenarios)")  
 cols_b = st.columns(18)   
@@ -25,6 +26,7 @@ ss["upar"]["col_seq"][6] = cols_b[6].color_picker("L7", ss["upar"]["col_seq"][6]
 
 st.text("  ")  
 st.text("  ")  
+st.text("Test set size (proportion)")  
 cols_c = st.columns(5)   
 _ = cols_c[0].slider("Test set size (proportion)", min_value=0.05, max_value=0.95, label_visibility = "visible",
               value=ss["upar"]["test_size_prop"], key="wid_testset", on_change=update_ss, args=["wid_testset", "test_size_prop"],)
