@@ -13,11 +13,13 @@ from utils import update_ss, plot_scenarios, evaluate_scenarios_rfo
 # @st.fragment
 def select_distr_param():
     with st.expander("Define scenarios", expanded=True):
-        CA, CB, CC = st.columns([0.70, 0.30, 0.15])
+        CA, CB, CC = st.columns([0.70, 0.30, 0.10])
         with CA:
             # 
-            c0, c1, c2, c3, c4, c5, c6, = st.columns(7) 
-            c0.text("Class A")
+            c0, c1, c2, c3, c4, c5, c6, = st.columns([1,2,2,2,2,2,2]) 
+            c0.caption("")
+            c0.caption("")
+            c0.caption("Class A")
             n1 = c1.number_input(label = "N",  min_value=10, max_value=10000,               value=ss['distr']['n1'],      step=100, key = "k001")
             mu1x = c2.number_input(label = "Mean X", min_value=-10.0, max_value=10.0,       value=ss['distr']['mu1'][0],  step=1.0, key = "k002")
             mu1y = c3.number_input(label = "Mean Y", min_value=-10.0, max_value=10.0,       value=ss['distr']['mu1'][1],  step=1.0, key = "k003")
@@ -25,8 +27,10 @@ def select_distr_param():
             std1y = c5.number_input(label = "Stdev Y", min_value=0.01, max_value=10.0,      value=ss['distr']['std1'][1], step=0.1, key = "k005")
             corr1 = c6.number_input(label = "Correlation", min_value=-1.0, max_value=+1.0,  value=ss['distr']['corr1'],   step=0.05, key = "k006")
             # 
-            c0, c1, c2, c3, c4, c5, c6, = st.columns(7)
-            c0.text("Class B")
+            c0, c1, c2, c3, c4, c5, c6, = st.columns([1,2,2,2,2,2,2]) 
+            c0.caption("")
+            c0.caption("")
+            c0.caption("Class B")
             n2 = c1.number_input(label = "N",  min_value=10, max_value=10000,               value=ss['distr']['n2'],      step=100, key = "k007")
             mu2x = c2.number_input(label = "Mean X", min_value=-10.0, max_value=10.0,       value=ss['distr']['mu2'][0],  step=1.0, key = "k008")
             mu2y = c3.number_input(label = "Mean Y", min_value=-10.0, max_value=10.0,       value=ss['distr']['mu2'][1],  step=1.0, key = "k009")
@@ -40,9 +44,9 @@ def select_distr_param():
                     }
         
         with CB:
-            fig01 = plot_scenarios(scenarios_di = sce_temp, width = 350, height = 270, margin_r=60, margin_t=30, tit_str = "Preview",
+            fig01 = plot_scenarios(scenarios_di = sce_temp, width = 350, height = 270, margin_r=60, margin_t=30, tit_str = "",
                                    colors = [ss["upar"]["col_a"], ss["upar"]["col_b"]])
-            st.plotly_chart(fig01, width='content', key='fig01')
+            st.plotly_chart(fig01, width='content', key='fig01', config={'staticPlot': True})
         with CC:
             # define a name 
             with st.form("f02", border=False, clear_on_submit=True, enter_to_submit=False):
