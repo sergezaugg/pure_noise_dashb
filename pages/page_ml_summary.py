@@ -15,7 +15,7 @@ with col_a:
     In supervised classification applications, many features are often available but not all may be needed.
     Detecting and excluding non-informative features is less trivial than it seems.
     It is therefore legitimate to ask which amount of non-informative features is acceptable. 
-    This mini-project gives some answers based on simulated data.    
+    This web-app gives some answers based on simulated data.    
     ''')
 
     st.markdown(''' 
