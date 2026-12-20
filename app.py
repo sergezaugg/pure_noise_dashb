@@ -18,7 +18,7 @@ st.html(f"<style>{css}</style>")
 # main title, (c), logo   
 st.markdown("""
 <div class="app-title">Impact of pure-noise-features on predictive performance of Random Forest</div>
-<div class="app-label">v0.9.3<br>© 2026 Serge Zaugg</div>
+<div class="app-label">v0.9.4<br>© 2026 Serge Zaugg</div>
 """, unsafe_allow_html=True)
 st.logo(image='pics/z_logo_gold.png', size="large", link="https://github.com/sergezaugg")
 
