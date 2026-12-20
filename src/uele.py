@@ -147,9 +147,6 @@ def select_stored_scenario():
             if not ss["upar"]["par02"] == 'initial': 
                 nnoi_ops = 2**np.arange(0,13,1)
 
-                # _ = cob.segmented_control("Nb pure-noise-features", options=nnoi_ops, selection_mode="multi", 
-                #                          default = ss["upar"]["par03"],  key="wid03", on_change=update_ss, args=["wid03", "par03"],)
-                
 
                 _ = cob.pills("Nb pure-noise-features", options = nnoi_ops,  selection_mode="multi", default = ss["upar"]["par03"], key="wid03",
                          on_change=update_ss, args=["wid03", "par03"])
@@ -207,8 +204,8 @@ def make_plot(df, width, height, plotcol_seq02):
         line_group = 'run_id',
         facet_col = 'rfo_max_features',
         facet_row = 'rfo_nb_trees',
-        facet_row_spacing = 0.05, 
-        facet_col_spacing = 0.10,
+        facet_row_spacing = 0.065, 
+        facet_col_spacing = 0.050,
         width = width,
         height = height,
         markers = True,
@@ -226,6 +223,12 @@ def make_plot(df, width, height, plotcol_seq02):
     _ = fig03.update_xaxes(showline = True, linecolor = 'white', linewidth = 1, mirror = True)
     _ = fig03.update_yaxes(showline = True, linecolor = 'white', linewidth = 1, mirror = True)
     _ = fig03.update_layout(margin=dict(l=60, r=30, t=50, b=50))
+
+    fig03.update_annotations(
+        yshift=20,   
+        xshift=25    
+    )
+    
     st.plotly_chart(fig03, width='stretch', key='fig03')
 
 
