@@ -9,7 +9,7 @@ from pathlib import Path
 from streamlit import session_state as ss
 import numpy as np
 
-st.set_page_config(layout="wide", initial_sidebar_state="expanded", page_title="pure-noise-features", page_icon='pics/z_logo_violet.png')
+st.set_page_config(layout="wide", initial_sidebar_state="expanded", page_title="pure-noise-features", page_icon='pics/z_logo_gold.png')
 
 # load styles 
 css = Path("styles/styles.css").read_text(encoding="utf-8")
@@ -20,7 +20,7 @@ st.markdown("""
 <div class="app-title">Impact of pure-noise-features on predictive performance of Random Forest</div>
 <div class="app-label">v0.9.3<br>© 2026 Serge Zaugg</div>
 """, unsafe_allow_html=True)
-st.logo(image='pics/z_logo_violet.png', size="large", link="https://github.com/sergezaugg")
+st.logo(image='pics/z_logo_gold.png', size="large", link="https://github.com/sergezaugg")
 
 # (1) ---------------------
 # set initial session state
