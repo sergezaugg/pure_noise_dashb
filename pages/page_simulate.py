@@ -25,8 +25,8 @@ if len(ss['resu']) > 0:
         with CA:
             make_plot(df = ss['dfresu'], width = ss["upar"]["par10"], height=ss["upar"]["par11"], plotcol_seq02 = ss["upar"]["col_seq"] )
         with CB:
-            st.text("Line-plot size")
-            _ = st.slider("Width",  min_value=100, max_value=1500, value=ss["upar"]["par10"], step=100, key="wid10", on_change=update_ss, args=["wid10", "par10"])
-            _ = st.slider("Height", min_value=100, max_value=1500, value=ss["upar"]["par11"], step=100, key="wid11", on_change=update_ss, args=["wid11", "par11"])
+            st.text("Plot Height")
+            # _ = st.slider("Width",  min_value=100, max_value=1500, value=ss["upar"]["par10"], step=100, key="wid10", on_change=update_ss, args=["wid10", "par10"])
+            _ = st.slider("", min_value=100, max_value=1500, value=ss["upar"]["par11"], step=100, key="wid11", on_change=update_ss, args=["wid11", "par11"])
 
   

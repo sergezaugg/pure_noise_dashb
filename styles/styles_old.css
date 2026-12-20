@@ -1,0 +1,89 @@
+/*--------------------
+ Author : Serge Zaugg
+ Description : Overall page styles (affects all pages)
+--------------------*/
+
+/* Main page container */
+.block-container {
+    max-width: 1500px;
+    min-width: 1400px;
+    margin-left: 1rem;
+    margin-right: auto;
+}
+
+/* Reduce spacing around st.divider() */
+div[data-testid="stElementContainer"]:has(
+    [data-testid="stMarkdownContainer"] hr
+) {
+    margin-top: -1.9rem !important;
+    margin-bottom: -1.0rem !important;
+}
+
+/* Space between main region and navigation bar */
+[data-testid="stMainBlockContainer"] {
+    padding-top: 0rem !important;
+    margin-top: 5rem !important;
+    padding-left: 1.5rem;
+}
+
+/* Header height */
+[data-testid="stHeader"] {
+    height: 4rem;
+    min-height: 4rem;
+    background-color: #3c0b37;
+    border: none;
+
+}
+
+/* Sidebar navigation links */
+.stSidebar {
+    border: none !important;
+}
+
+.stSidebar a {
+    width: 150px !important;
+    min-width: 135px !important;
+    max-width: 150px !important;
+    box-sizing: border-box !important;
+    justify-content: left !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+}
+
+/* Copyright notice and version at bottom-left */
+.app-label {
+    position: fixed;
+    bottom: 15px;
+    left: 20px;
+    color: #9CA3AF;
+    font-size: 15px;
+    line-height: 1.4;
+    z-index: 999999;
+    pointer-events: none;
+}
+
+/* Main title in top bar */
+.app-title {
+    position: fixed;
+    top: 13px;
+    font-size: 27px;
+    font-weight: 600;
+    color: #eee4e4;
+    z-index: 999999;
+    pointer-events: none;
+    margin-left: 4rem;
+}
+
+
+
+
+.st-key-compact_sliders [data-testid="stSlider"] {
+    margin-top: -13px !important;
+    margin-bottom: -13px !important;
+}
+
+/* Reduce label / widget spacing */
+div[data-testid="stSlider"] label {
+    display: none;
+}
+
