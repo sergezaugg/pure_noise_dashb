@@ -47,8 +47,8 @@ if 'upar' not in ss:
         "par05" : 10, 
         "par10" : 1000, 
         "par11" : 500, 
-        "col_a" : '#FF00FF',
-        "col_b" : '#0077ff',
+        "col_a" : '#ff9900',
+        "col_b" : '#0088ee',
         "col_seq" : ['#ff0000', "#0707f9", "#6bf807", '#00ffff', '#ffbb00', '#ff00ff', "#868789",],
         "test_size_prop" : 0.5,
         }
